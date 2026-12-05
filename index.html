@@ -297,7 +297,7 @@ body.ceo .ceo-chip{display:inline-flex}
 .ceo-pin-icon{font-size:32px;margin-bottom:6px}
 .ceo-pin-title{font-size:18px;font-weight:700;margin:0 0 4px}
 .ceo-pin-sub{font-size:13px;color:var(--text2);margin:0 0 18px;line-height:1.5}
-.ceo-pin-input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg,#0b1220);color:var(--text);font-size:20px;letter-spacing:6px;text-align:center;outline:none;box-sizing:border-box}
+.ceo-pin-input{-webkit-text-security:disc;text-security:disc;width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg,#0b1220);color:var(--text);font-size:20px;letter-spacing:6px;text-align:center;outline:none;box-sizing:border-box}
 .ceo-pin-input:focus{border-color:var(--cyan)}
 .ceo-pin-error{display:none;color:#ef4444;font-size:13px;margin-top:10px;font-weight:600}
 .ceo-pin-actions{display:flex;gap:10px;margin-top:18px}
@@ -509,7 +509,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     <div class="topbar-left">
       <div class="ibi-logo"><svg class="mark"><use href="#ibiMark"/></svg></div>
       <div>
-        <div class="app-name"><span class="app-title-txt">IBI Stock Availability</span> <span class="ver-badge" id="verBadge" onclick="ceoUnlock()" title="">v2.18</span></div>
+        <div class="app-name"><span class="app-title-txt">IBI Stock Availability</span> <span class="ver-badge" id="verBadge" onclick="ceoUnlock()" title="">v2.19</span></div>
       </div>
     </div>
     <div class="topbar-right">
@@ -741,7 +741,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
         <option value="loose-desc">Loose ↓</option>
         <option value="damage-desc">Damage ↓</option>
       </select>
-      <input type="text" id="filterSearch" placeholder="Search product / keyword..." oninput="render()" style="width:180px">
+      <input type="search" id="filterSearch" name="stock-search" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="Search product / keyword..." oninput="render()" style="width:180px">
     </div>
     <div class="filter-summary" id="filterSummary">
       <span class="fs-label" id="fsLabel"></span>
@@ -779,7 +779,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     </div>
   </div>
 
-  <div class="footer">IBI Stock Availability v2.18 &mdash; India Business International &mdash; indiabusinessinternational@gmail.com</div>
+  <div class="footer">IBI Stock Availability v2.19 &mdash; India Business International &mdash; indiabusinessinternational@gmail.com</div>
 </div>
 
 <!-- CEO PIN (v2.18) — opened by tapping the version number -->
@@ -788,7 +788,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     <div class="ceo-pin-icon">🔐</div>
     <h3 class="ceo-pin-title" id="ceoPinTitle">CEO Access</h3>
     <p class="ceo-pin-sub">Enter the CEO PIN to add, edit, delete or import stock.</p>
-    <input type="password" id="ceoPinInput" class="ceo-pin-input" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="••••" aria-label="CEO PIN"
+    <input type="text" id="ceoPinInput" name="ibi-ceo-code" class="ceo-pin-input" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" maxlength="32" placeholder="••••" aria-label="CEO PIN"
            onkeydown="if(event.key==='Enter'){event.preventDefault();submitCeoPin();}else if(event.key==='Escape'){closeCeoPin();}">
     <div class="ceo-pin-error" id="ceoPinError" role="alert">Incorrect PIN. Try again.</div>
     <div class="ceo-pin-actions">
@@ -817,7 +817,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
   <button class="drawer-item ceo-only" onclick="closeDrawer();openBackend()"><i class="ti ti-plug"></i> Backend Connection</button>
   <button class="drawer-item" id="drawerInstallBtn" style="display:none" onclick="triggerInstall();closeDrawer()"><i class="ti ti-device-mobile-down"></i> Install as App (PWA)</button>
   <div class="drawer-section-label">About</div>
-  <div class="drawer-item" style="cursor:pointer;color:var(--text2);font-size:12px" onclick="ceoUnlock()"><i class="ti ti-info-circle"></i> Version 2.18 — December 2026 · View only; changes need the CEO</div>
+  <div class="drawer-item" style="cursor:pointer;color:var(--text2);font-size:12px" onclick="ceoUnlock()"><i class="ti ti-info-circle"></i> Version 2.19 — December 2026 · View only; changes need the CEO</div>
 </div>
 
 <!-- REPORT MODAL -->

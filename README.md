@@ -1,4 +1,6 @@
-# IBI Stock Availability v2.18
+# IBI Stock Availability v2.19
+
+v2.19 (5 Dec 2026): The CEO PIN box is a plain text box drawn as dots, so Chrome never offers to save or autofill the PIN (in v2.18/v2.22 Chrome treated it as a login and filled "CEO PIN" into the search box).
 
 v2.18 (5 Dec 2026): CEO lock. Everyone can view the stock list; adding, editing, deleting, undo and import need the CEO PIN, entered by tapping the version number. The backend (also v2.18) refuses any change without the CEO token or an approved machine key, and keeps a hidden _ChangeLog tab with who changed each row; the list shows "by ..." under the last-updated time.
 

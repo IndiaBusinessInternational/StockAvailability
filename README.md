@@ -1,4 +1,9 @@
-# IBI Stock Availability v2.16
+# IBI Stock Availability v2.18
+
+v2.18 (5 Dec 2026): CEO lock. Everyone can view the stock list; adding, editing, deleting, undo and import need the CEO PIN, entered by tapping the version number. The backend (also v2.18) refuses any change without the CEO token or an approved machine key, and keeps a hidden _ChangeLog tab with who changed each row; the list shows "by ..." under the last-updated time.
+
+v2.17: Arrow Red Mars polo M/L/XL added to the product name list.
+
 
 v2.16 (17 Nov 2026): one scroll only. The stock list no longer has its own scroll box inside the page; the page scrolls and the column headings stay frozen under the top bar (on phones the wide table still slides sideways).
 

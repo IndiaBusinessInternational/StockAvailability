@@ -283,6 +283,31 @@ tr.row-editing td{background:var(--info-bg) !important}
 .toast.success{background:var(--success-bg);color:var(--success-text);border:1px solid var(--success-border)}
 .toast.error{background:var(--danger-bg);color:var(--danger-text);border:1px solid var(--danger-border)}
 .toast.show{opacity:1}
+/* v2.18 CEO LOCK: everyone can view; changes need the CEO PIN (tap the version number) */
+body:not(.ceo) .ceo-only{display:none!important}
+.ver-badge{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+body.ceo .ver-badge{box-shadow:0 0 6px 1px rgba(0,197,255,.9)}
+.view-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--text2);border:1px solid var(--border);border-radius:20px;padding:3px 10px}
+body.ceo .view-chip{display:none}
+.ceo-chip{display:none;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--cyan);border:1px solid var(--cyan);border-radius:20px;padding:3px 10px;cursor:pointer;background:transparent;font-family:inherit}
+body.ceo .ceo-chip{display:inline-flex}
+.upd-by{font-size:12px;color:var(--text2);margin-top:2px}
+.ceo-pin-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(5,10,18,.72);backdrop-filter:blur(4px);padding:20px}
+.ceo-pin-box{width:100%;max-width:340px;background:var(--card,#0f172a);border:1px solid var(--border);border-radius:16px;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.5);text-align:center;color:var(--text)}
+.ceo-pin-icon{font-size:32px;margin-bottom:6px}
+.ceo-pin-title{font-size:18px;font-weight:700;margin:0 0 4px}
+.ceo-pin-sub{font-size:13px;color:var(--text2);margin:0 0 18px;line-height:1.5}
+.ceo-pin-input{width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg,#0b1220);color:var(--text);font-size:20px;letter-spacing:6px;text-align:center;outline:none;box-sizing:border-box}
+.ceo-pin-input:focus{border-color:var(--cyan)}
+.ceo-pin-error{display:none;color:#ef4444;font-size:13px;margin-top:10px;font-weight:600}
+.ceo-pin-actions{display:flex;gap:10px;margin-top:18px}
+.ceo-pin-actions button{flex:1;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;min-height:44px}
+.ceo-pin-cancel{background:transparent;color:var(--text2);border:1px solid var(--border)}
+.ceo-pin-submit{background:var(--cyan);color:#000;border:none}
+.ceo-pin-submit:disabled{opacity:.6;cursor:wait}
+@keyframes ceo-shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.ceo-shake{animation:ceo-shake .4s ease}
+
 /* actionable toast (carries an ↩ Undo button) */
 .toast.actionable{pointer-events:auto;display:flex;align-items:center;gap:12px}
 .toast-undo{background:var(--cyan);color:#000;border:none;border-radius:7px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font);display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
@@ -484,7 +509,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     <div class="topbar-left">
       <div class="ibi-logo"><svg class="mark"><use href="#ibiMark"/></svg></div>
       <div>
-        <div class="app-name"><span class="app-title-txt">IBI Stock Availability</span> <span class="ver-badge" onclick="ceoUnlock()" title="">v2.17</span></div>
+        <div class="app-name"><span class="app-title-txt">IBI Stock Availability</span> <span class="ver-badge" id="verBadge" onclick="ceoUnlock()" title="">v2.18</span></div>
       </div>
     </div>
     <div class="topbar-right">
@@ -570,8 +595,10 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
   <!-- STATUS BAR -->
   <div class="status-bar">
     <span class="status-txt"><span class="status-dot" id="statusDot"></span><span id="statusTxt">Connecting...</span></span>
+    <span class="view-chip" title="You can view stock. Only the CEO can change it."><i class="ti ti-eye"></i> View only</span>
+    <button type="button" class="ceo-chip" onclick="ceoLock(true)" title="Lock again"><i class="ti ti-lock-open"></i> CEO mode · Lock</button>
     <div class="status-actions">
-      <button class="s-btn" id="undoBtn" onclick="undoLast()" disabled title="Nothing to undo"><i class="ti ti-arrow-back-up"></i> Undo</button>
+      <button class="s-btn ceo-only" id="undoBtn" onclick="undoLast()" disabled title="Nothing to undo"><i class="ti ti-arrow-back-up"></i> Undo</button>
       <button class="s-btn" onclick="loadAll()"><i class="ti ti-refresh"></i> Sync</button>
       <button class="s-btn rep-btn" onclick="openReport()"><i class="ti ti-report-analytics"></i> Analysis</button>
       <a class="s-btn" href="https://docs.google.com/spreadsheets/d/1bp0OpZJKWB3-xEDKAgk5EErQ4JVg3uwmF2QAM35K6lA/edit?gid=0#gid=0" target="_blank"><i class="ti ti-external-link"></i> Sheet</a>
@@ -580,10 +607,10 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
   </div>
 
   <!-- ADD / EDIT FORM -->
-  <div class="section-hdr">
+  <div class="section-hdr ceo-only">
     <div class="section-title" id="formTitle"><i class="ti ti-plus"></i> Add Stock Item</div>
   </div>
-  <div class="form-card" id="formCard">
+  <div class="form-card ceo-only" id="formCard">
     <div id="editBanner" style="display:none" class="edit-banner">
       <div class="edit-banner-left"><i class="ti ti-pencil"></i> Editing — make changes then click Update</div>
       <button class="edit-cancel-btn" onclick="cancelEdit()"><i class="ti ti-x"></i> Cancel</button>
@@ -737,7 +764,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
             <th class="center" style="width:66px">Rating</th>
             <th class="num" style="width:120px">Avg Price</th>
             <th style="width:100px">Updated</th>
-            <th class="center" style="width:80px">Actions</th>
+            <th class="center ceo-only" style="width:80px">Actions</th>
           </tr>
         </thead>
         <tbody id="stockBody"></tbody>
@@ -752,7 +779,23 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     </div>
   </div>
 
-  <div class="footer">IBI Stock Availability v2.17 &mdash; India Business International &mdash; indiabusinessinternational@gmail.com</div>
+  <div class="footer">IBI Stock Availability v2.18 &mdash; India Business International &mdash; indiabusinessinternational@gmail.com</div>
+</div>
+
+<!-- CEO PIN (v2.18) — opened by tapping the version number -->
+<div class="ceo-pin-overlay" id="ceoPinModal" role="dialog" aria-modal="true" aria-labelledby="ceoPinTitle">
+  <div class="ceo-pin-box" id="ceoPinBox">
+    <div class="ceo-pin-icon">🔐</div>
+    <h3 class="ceo-pin-title" id="ceoPinTitle">CEO Access</h3>
+    <p class="ceo-pin-sub">Enter the CEO PIN to add, edit, delete or import stock.</p>
+    <input type="password" id="ceoPinInput" class="ceo-pin-input" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="••••" aria-label="CEO PIN"
+           onkeydown="if(event.key==='Enter'){event.preventDefault();submitCeoPin();}else if(event.key==='Escape'){closeCeoPin();}">
+    <div class="ceo-pin-error" id="ceoPinError" role="alert">Incorrect PIN. Try again.</div>
+    <div class="ceo-pin-actions">
+      <button type="button" class="ceo-pin-cancel" onclick="closeCeoPin()">Cancel</button>
+      <button type="button" class="ceo-pin-submit" id="ceoPinSubmit" onclick="submitCeoPin()">Unlock</button>
+    </div>
+  </div>
 </div>
 
 <!-- DRAWER MENU -->
@@ -763,18 +806,18 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     <button class="drawer-close" onclick="closeDrawer()"><i class="ti ti-x"></i></button>
   </div>
   <div class="drawer-section-label">App</div>
-  <button class="drawer-item" id="drawerUndoBtn" onclick="undoLast();closeDrawer()"><i class="ti ti-arrow-back-up"></i> Undo Last Change</button>
+  <button class="drawer-item ceo-only" id="drawerUndoBtn" onclick="undoLast();closeDrawer()"><i class="ti ti-arrow-back-up"></i> Undo Last Change</button>
   <button class="drawer-item" onclick="loadAll();closeDrawer()"><i class="ti ti-refresh"></i> Sync with Google Sheet</button>
   <button class="drawer-item" onclick="closeDrawer();openReport()"><i class="ti ti-report-analytics"></i> Stock &amp; Inventory Analysis</button>
   <button class="drawer-item" onclick="exportCSV();closeDrawer()"><i class="ti ti-download"></i> Export CSV</button>
-  <button class="drawer-item" id="drawerImportBtn" style="display:none" onclick="closeDrawer();openImport()"><i class="ti ti-file-spreadsheet"></i> Import Product Names <span style="margin-left:auto;font-size:10px;color:var(--cyan)">CEO</span></button>
+  <button class="drawer-item ceo-only" id="drawerImportBtn" onclick="closeDrawer();openImport()"><i class="ti ti-file-spreadsheet"></i> Import Product Names <span style="margin-left:auto;font-size:10px;color:var(--cyan)">CEO</span></button>
   <a class="drawer-item" href="https://docs.google.com/spreadsheets/d/1bp0OpZJKWB3-xEDKAgk5EErQ4JVg3uwmF2QAM35K6lA/edit?gid=0#gid=0" target="_blank" onclick="closeDrawer()"><i class="ti ti-external-link"></i> Open Google Sheet</a>
   <div class="drawer-section-label">Settings</div>
   <button class="drawer-item" onclick="toggleTheme();closeDrawer()"><i class="ti ti-sun"></i> Toggle Dark / Light Mode</button>
-  <button class="drawer-item" onclick="closeDrawer();openBackend()"><i class="ti ti-plug"></i> Backend Connection</button>
+  <button class="drawer-item ceo-only" onclick="closeDrawer();openBackend()"><i class="ti ti-plug"></i> Backend Connection</button>
   <button class="drawer-item" id="drawerInstallBtn" style="display:none" onclick="triggerInstall();closeDrawer()"><i class="ti ti-device-mobile-down"></i> Install as App (PWA)</button>
   <div class="drawer-section-label">About</div>
-  <div class="drawer-item" style="cursor:pointer;color:var(--text2);font-size:12px" onclick="ceoUnlock()"><i class="ti ti-info-circle"></i> Version 2.16 — November 2026 · One scroll for the stock list</div>
+  <div class="drawer-item" style="cursor:pointer;color:var(--text2);font-size:12px" onclick="ceoUnlock()"><i class="ti ti-info-circle"></i> Version 2.18 — December 2026 · View only; changes need the CEO</div>
 </div>
 
 <!-- REPORT MODAL -->
@@ -941,6 +984,7 @@ function restoreParams(prev){
   return p;
 }
 async function undoLast(){
+  if(!requireCeo()) return;
   const u = undoStack[undoStack.length-1];
   if(!u){ showToast('Nothing to undo','error'); return; }
   if(_saving){ showToast('Busy — try again in a moment','error'); return; }
@@ -1084,7 +1128,7 @@ function updatedParts(e){
   const sub=e.time?(dow?`${dow}, ${e.time}`:e.time):dow;
   return {main, sub};
 }
-function updatedCell(e){ const p=updatedParts(e); if(!p.main) return '—'; return `<div>${p.main}</div>${p.sub?`<div class="upd-sub">${p.sub}</div>`:''}`; }
+function updatedCell(e){ const p=updatedParts(e); if(!p.main) return '—'; return `<div>${p.main}</div>${p.sub?`<div class="upd-sub">${p.sub}</div>`:''}${e.by?`<div class="upd-by">by ${esc(e.by)}</div>`:''}`; }
 function updatedFull(e){ const p=updatedParts(e); return p.sub?`${p.main}, ${p.sub}`:p.main; }
 // Sortable key from date + time (converts 12h → 24h) for the "Date updated" sort.
 function updTs(e){
@@ -1177,8 +1221,18 @@ async function testBackend(){
 }
 
 // ── GAS — all via GET, with auto-retry on failure ──
+const WRITE_ACTIONS = new Set(['add','update','delete','importNames','setKit','delKit','fixFormats']);
 async function gasCall(params, retries=2, timeoutMs=20000){
   if(!GAS_URL) throw new Error('No backend URL set');
+  if(WRITE_ACTIONS.has(params.action)){
+    if(!ceoUnlocked){ ceoUnlock(); return {status:'error', code:'auth', message:'View only — the CEO PIN is needed for changes.'}; }
+    params = {...params, token: ceoToken};
+  }
+  const res = await gasCallRaw(params, retries, timeoutMs);
+  if(res && res.code==='auth' && WRITE_ACTIONS.has(params.action)){ ceoLock(false); res.message = 'CEO session ended — tap the version number and enter the PIN again.'; }
+  return res;
+}
+async function gasCallRaw(params, retries=2, timeoutMs=20000){
   const url = GAS_URL + '?' + new URLSearchParams(params).toString();
   for(let attempt = 1; attempt <= retries; attempt++){
     const controller = new AbortController();
@@ -1227,35 +1281,64 @@ async function gasPost(params, timeoutMs=40000){
 // text/plain keeps this a "simple" request so the browser skips the CORS
 // preflight that Apps Script will not answer.
 const CEO_AUTH_URL = "https://script.google.com/macros/s/AKfycbxIW4j7m51JjX6yt38-a1X6XrDRyZp3czMYN8eXECfP9H2twjfrgLaozWCCl843AgWo0g/exec";
+// v2.18 CEO LOCK (Founder, 5 Dec 2026): everyone views, only the CEO changes data.
+// The PIN is typed in a masked box opened from the version number; only the signed
+// token CEO Auth returns is kept (sessionStorage, so a reload in the same tab stays
+// unlocked until the token's own expiry; closing the tab locks). The Stock backend
+// re-checks the token on every change, so un-hiding buttons in dev tools changes nothing.
+const CEO_SS_KEY = 'ibi_stock_ceo_token';
 let ceoUnlocked = false;
 let ceoToken = '';
-async function ceoUnlock(){
-  if(ceoUnlocked){ openImport(); return; }
-  if(!GAS_URL){ showToast('Connect the backend first','error'); openBackend(); return; }
-  const pw = prompt('CEO access — enter password to manage the Product Names list:');
-  if(pw === null) return;                              // cancelled
-  const pin = String(pw).trim();
-  if(!pin){ showToast('Enter the password','error'); return; }
-  showToast('Checking…');
+function tokenAlive(t){ const m=String(t||'').match(/^(\d+)\./); return !!m && Date.now() < (+m[1] - 60000); }
+function applyCeo(){
+  document.body.classList.toggle('ceo', ceoUnlocked);
+  const vb=document.getElementById('verBadge'); if(vb) vb.title = ceoUnlocked ? 'CEO mode — tap to lock' : '';
+  if(!ceoUnlocked && editingId) cancelEdit();
+  if(typeof render==='function' && Array.isArray(items)) render();
+}
+function ceoLock(say){
+  ceoUnlocked=false; ceoToken='';
+  try{ sessionStorage.removeItem(CEO_SS_KEY); }catch(_){}
+  applyCeo();
+  if(say) showToast('Locked — view only');
+}
+(function(){ try{ const t=sessionStorage.getItem(CEO_SS_KEY); if(tokenAlive(t)){ ceoUnlocked=true; ceoToken=t; } }catch(_){} })();
+function requireCeo(){ if(ceoUnlocked && tokenAlive(ceoToken)) return true; if(ceoUnlocked) ceoLock(false); ceoUnlock(); return false; }
+function ceoUnlock(){
+  if(ceoUnlocked){ if(confirm('CEO mode is on. Lock it now (view only)?')) ceoLock(true); return; }
+  const m=document.getElementById('ceoPinModal'), inp=document.getElementById('ceoPinInput'), err=document.getElementById('ceoPinError');
+  inp.value=''; err.style.display='none';
+  m.style.display='flex';
+  setTimeout(()=>{ try{ inp.focus(); }catch(_){} }, 40);
+}
+function closeCeoPin(){ document.getElementById('ceoPinModal').style.display='none'; }
+function ceoPinErr(msg){
+  const err=document.getElementById('ceoPinError'), box=document.getElementById('ceoPinBox');
+  err.textContent=msg; err.style.display='block';
+  box.classList.remove('ceo-shake'); void box.offsetWidth; box.classList.add('ceo-shake');
+}
+async function submitCeoPin(){
+  const inp=document.getElementById('ceoPinInput'), btn=document.getElementById('ceoPinSubmit');
+  const pin=String(inp.value||'').trim();
+  if(!pin){ ceoPinErr('Enter the PIN.'); return; }
+  btn.disabled=true; btn.textContent='Checking…';
   let res;
   try{
-    const r = await fetch(CEO_AUTH_URL, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body: JSON.stringify({action:'verifyCeo', pin})
-    });
+    const r = await fetch(CEO_AUTH_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+                                          body: JSON.stringify({action:'verifyCeo', pin}) });
     res = await r.json();
-  }catch(e){ showToast('Could not reach the password service','error'); return; }
-  if(!res || !res.ok){
-    // A lockout or an unconfigured server should not read as a wrong password.
-    showToast((res && res.code && res.code!=='incorrect' && res.error)
-      ? res.error : 'Incorrect password', 'error');
-    return;
+  }catch(e){ res = null; }
+  btn.disabled=false; btn.textContent='Unlock';
+  if(!res){ ceoPinErr('Could not reach the PIN service. Check the internet and try again.'); return; }
+  if(!res.ok){
+    // A lockout or an unconfigured service must not read as a wrong PIN.
+    ceoPinErr((res.code && res.code!=='incorrect' && res.error) ? res.error : 'Incorrect PIN. Try again.');
+    inp.value=''; inp.focus(); return;
   }
-  ceoUnlocked = true; ceoToken = res.token;
-  const b = document.getElementById('drawerImportBtn'); if(b) b.style.display='';
-  showToast('✓ CEO mode unlocked');
-  openImport();
+  ceoUnlocked=true; ceoToken=res.token;
+  try{ sessionStorage.setItem(CEO_SS_KEY, ceoToken); }catch(_){}
+  closeCeoPin(); applyCeo();
+  showToast('✓ CEO mode — you can add, edit, delete and import');
 }
 
 // ── IMPORT PRODUCT NAMES (Excel / CSV) ──
@@ -1340,7 +1423,7 @@ async function onImportFile(input){
   }catch(e){ status.textContent='⚠ '+e.message; }
 }
 function openImport(){
-  if(!ceoUnlocked){ ceoUnlock(); return; }   // staff cannot open the importer
+  if(!requireCeo()) return;   // staff cannot open the importer
   _importNames=[];
   document.getElementById('importStatus').textContent='';
   document.getElementById('importPreview').innerHTML='';
@@ -1364,7 +1447,7 @@ async function doImport(){
   status.textContent=(mode==='replace'?'Replacing with ':'Uploading ')+_importNames.length+' names… please wait';
   try{
     const res=await gasPost({action:'importNames', mode, names:JSON.stringify(_importNames), token:ceoToken});
-    if(res && res.code==='auth'){ ceoUnlocked=false; ceoToken=''; const b=document.getElementById('drawerImportBtn'); if(b) b.style.display='none'; closeImport(); throw new Error('CEO password no longer valid — please unlock again.'); }
+    if(res && res.code==='auth'){ ceoLock(false); closeImport(); throw new Error('CEO password no longer valid — please unlock again.'); }
     if(!res || res.status!=='ok') throw new Error((res&&res.message)||'Import failed');
     const msg = mode==='replace'
       ? ('Replaced — '+res.added+' products loaded'+(res.removed?(' (removed '+res.removed+')'):'')+'.')
@@ -1468,6 +1551,7 @@ function nextSno(){
 
 // ── EDIT ──
 function startEdit(id){
+  if(!requireCeo()) return;
   const e = items.find(x=>x.id===id); if(!e) return;
   editingId = id;
   document.getElementById('fCategory').value = e.category||'';
@@ -1510,6 +1594,7 @@ function cancelEdit(){
 }
 
 async function saveEntry(){
+  if(!requireCeo()) return;
   if(!GAS_URL){ showToast('Connect the backend first','error'); openBackend(); return; }
   const product = document.getElementById('fProduct').value.trim();
   if(!product){ showToast('Product name is required','error'); return; }
@@ -1589,6 +1674,7 @@ async function saveEntry(){
 }
 
 async function deleteEntry(id){
+  if(!requireCeo()) return;
   if(!confirm('Delete this stock item?')) return;
   if(editingId===id) cancelEdit();
   // Undo snapshot: keep the row's full values so an accidental delete can be restored.
@@ -1742,7 +1828,7 @@ function render(){
       <td class="center">${!isNaN(rating)&&rating>0?`<span class="rating-badge"><i class="ti ti-star-filled"></i>${rating}</span>`:'<span class="stk-zero">—</span>'}</td>
       <td class="num" style="font-size:12px">${amz?`<span class="price-amz">A ${money(amz)}</span>`:''}${amz&&flp?'<br>':''}${flp?`<span class="price-flp">F ${money(flp)}</span>`:''}${!amz&&!flp?'<span class="stk-zero">—</span>':''}</td>
       <td style="font-size:12px;color:var(--text2)">${updatedCell(e)}</td>
-      <td><div class="action-cell">
+      <td class="ceo-only"><div class="action-cell">
         <button class="action-btn edit" onclick="startEdit('${e.id}')" title="Edit"><i class="ti ti-pencil"></i></button>
         <button class="action-btn del"  onclick="deleteEntry('${e.id}')" title="Delete"><i class="ti ti-trash"></i></button>
       </div></td>
@@ -2538,6 +2624,7 @@ if('serviceWorker' in navigator){
 buildProductList();
 refreshSetupBanner();
 updateUndoUI();
+applyCeo();   // v2.18: show or hide the CEO-only controls
 if(GAS_URL) loadAll();
 else { document.getElementById('loadingState').style.display='none'; document.getElementById('emptyState').style.display='block'; setStatus(false,'Backend not connected — open Menu → Backend Connection'); }
 </script>

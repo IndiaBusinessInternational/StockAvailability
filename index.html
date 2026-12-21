@@ -6,29 +6,29 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="IBI Stock">
-<meta name="description" content="Track packed, loose &amp; damage stock across your product catalogue — add, edit &amp; report inventory in real time. An installable PWA by India Business International.">
-<title>IBI Stock Availability</title>
+<meta name="apple-mobile-web-app-title" content="IBI Inventory">
+<meta name="description" content="Stock, movements, purchase orders, reorder planning, stock counts and best-before dates for every product, in one place. An installable PWA by India Business International.">
+<title>IBI Inventory Management</title>
 
 <!-- ── Open Graph / social preview ── -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="India Business International">
 <meta property="og:url" content="https://stock.indiabusinessinternational.online/">
-<meta property="og:title" content="IBI Stock Availability">
-<meta property="og:description" content="Track packed, loose &amp; damage stock across your product catalogue — add, edit &amp; report inventory in real time. An installable PWA by India Business International.">
+<meta property="og:title" content="IBI Inventory Management">
+<meta property="og:description" content="Stock, movements, purchase orders, reorder planning, stock counts and best-before dates for every product, in one place. An installable PWA by India Business International.">
 <meta property="og:image" content="https://stock.indiabusinessinternational.online/og-banner.png">
 <meta property="og:image:secure_url" content="https://stock.indiabusinessinternational.online/og-banner.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="IBI Stock Availability — stock &amp; inventory tracker by India Business International">
+<meta property="og:image:alt" content="IBI Inventory Management by India Business International">
 <meta property="og:locale" content="en_IN">
 <!-- ── Twitter Card ── -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IBI Stock Availability">
-<meta name="twitter:description" content="Track packed, loose &amp; damage stock across your product catalogue — add, edit &amp; report inventory in real time.">
+<meta name="twitter:title" content="IBI Inventory Management">
+<meta name="twitter:description" content="Stock, movements, purchase orders, reorder planning, stock counts and best-before dates for every product, in one place. An installable PWA by India Business International.">
 <meta name="twitter:image" content="https://stock.indiabusinessinternational.online/og-banner.png">
-<meta name="twitter:image:alt" content="IBI Stock Availability preview banner">
+<meta name="twitter:image:alt" content="IBI Inventory Management preview banner">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -491,6 +491,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
 }
 </style>
 <script src="ibi-share.js" defer data-slot=".topbar-right"></script>
+<link rel="stylesheet" href="inventory.css?v=3.0.0">
 </head>
 <body>
 
@@ -509,7 +510,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     <div class="topbar-left">
       <div class="ibi-logo"><svg class="mark"><use href="#ibiMark"/></svg></div>
       <div>
-        <div class="app-name"><span class="app-title-txt">IBI Stock Availability</span> <span class="ver-badge" id="verBadge" onclick="ceoUnlock()" title="">v2.19</span></div>
+        <div class="app-name"><span class="app-title-txt">IBI Inventory Management</span> <span class="ver-badge" id="verBadge" onclick="ceoUnlock()" title="">v3.0</span></div>
       </div>
     </div>
     <div class="topbar-right">
@@ -522,9 +523,10 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
         </label>
       </div>
       <button class="tbar-btn install-btn" id="installBtn" style="display:none" onclick="triggerInstall()"><i class="ti ti-download"></i> Install</button>
-      <button class="tbar-btn" onclick="openDrawer()"><i class="ti ti-menu-2"></i></button>
+      <button class="tbar-btn" onclick="openDrawer()" aria-label="Menu"><i class="ti ti-menu-2"></i></button>
     </div>
   </div>
+  <nav class="inv-tabs" id="invTabs" role="tablist" aria-label="Sections"></nav>
 </div>
 
 <!-- PWA INSTALL BANNER -->
@@ -548,7 +550,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     <div class="hero-logo"><svg class="mark"><use href="#ibiMark"/></svg></div>
     <div class="hero-info">
       <div class="hero-name">India Business International</div>
-      <div class="hero-sub">Stock &amp; Inventory Availability — Kanyakumari</div>
+      <div class="hero-sub">Inventory Management — Kanyakumari</div>
       <div class="hero-clock"><span id="liveClock">Loading...</span></div>
     </div>
   </div>
@@ -556,6 +558,16 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
 
 <!-- MAIN CONTENT -->
 <div class="main">
+  <!-- v3.0: one section per tab; inventory.js fills all but the stock list -->
+  <section class="view" id="v-home" role="tabpanel" aria-labelledby="tab-home" hidden><div id="invHome"></div></section>
+  <section class="view" id="v-reorder" role="tabpanel" aria-labelledby="tab-reorder" hidden></section>
+  <section class="view" id="v-po" role="tabpanel" aria-labelledby="tab-po" hidden></section>
+  <section class="view" id="v-count" role="tabpanel" aria-labelledby="tab-count" hidden></section>
+  <section class="view" id="v-moves" role="tabpanel" aria-labelledby="tab-moves" hidden></section>
+  <section class="view" id="v-batch" role="tabpanel" aria-labelledby="tab-batch" hidden></section>
+  <section class="view" id="v-insight" role="tabpanel" aria-labelledby="tab-insight" hidden></section>
+  <section class="view" id="v-setup" role="tabpanel" aria-labelledby="tab-setup" hidden></section>
+  <section class="view" id="v-stock" role="tabpanel" aria-labelledby="tab-stock">
 
   <!-- SUMMARY -->
   <div class="summary-grid">
@@ -609,6 +621,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
   <!-- ADD / EDIT FORM -->
   <div class="section-hdr ceo-only">
     <div class="section-title" id="formTitle"><i class="ti ti-plus"></i> Add Stock Item</div>
+    <button type="button" class="form-toggle" id="formToggle" onclick="toggleForm()">Hide</button>
   </div>
   <div class="form-card ceo-only" id="formCard">
     <div id="editBanner" style="display:none" class="edit-banner">
@@ -741,7 +754,8 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
         <option value="loose-desc">Loose ↓</option>
         <option value="damage-desc">Damage ↓</option>
       </select>
-      <input type="search" id="filterSearch" name="stock-search" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="Search product / keyword..." oninput="render()" style="width:180px">
+      <input type="search" id="filterSearch" name="stock-search" autocomplete="off" data-lpignore="true" data-form-type="other" placeholder="Search product, keyword or code" oninput="render()" style="width:210px">
+      <button type="button" class="stock-act" onclick="scanStock()"><i class="ti ti-barcode"></i> Scan</button>
     </div>
     <div class="filter-summary" id="filterSummary">
       <span class="fs-label" id="fsLabel"></span>
@@ -764,13 +778,13 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
             <th class="center" style="width:66px">Rating</th>
             <th class="num" style="width:120px">Avg Price</th>
             <th style="width:100px">Updated</th>
-            <th class="center ceo-only" style="width:80px">Actions</th>
+            <th class="center ceo-only" style="width:112px">Actions</th>
           </tr>
         </thead>
         <tbody id="stockBody"></tbody>
       </table>
       <div id="emptyState" class="empty-state" style="display:none">
-        <i class="ti ti-inbox"></i>No stock items yet. Add one above.
+        <i class="ti ti-inbox"></i>No item matches.
       </div>
       <div id="loadingState" class="loading-state">
         <div class="spinner" style="display:block;margin:0 auto 10px"></div>
@@ -779,7 +793,9 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     </div>
   </div>
 
-  <div class="footer">IBI Stock Availability v2.19 &mdash; India Business International &mdash; indiabusinessinternational@gmail.com</div>
+  </section>
+
+  <div class="footer">IBI Inventory Management &mdash; <span id="verLine">App v3.0</span> &mdash; India Business International &mdash; indiabusinessinternational@gmail.com</div>
 </div>
 
 <!-- CEO PIN (v2.18) — opened by tapping the version number -->
@@ -817,7 +833,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
   <button class="drawer-item ceo-only" onclick="closeDrawer();openBackend()"><i class="ti ti-plug"></i> Backend Connection</button>
   <button class="drawer-item" id="drawerInstallBtn" style="display:none" onclick="triggerInstall();closeDrawer()"><i class="ti ti-device-mobile-down"></i> Install as App (PWA)</button>
   <div class="drawer-section-label">About</div>
-  <div class="drawer-item" style="cursor:pointer;color:var(--text2);font-size:12px" onclick="ceoUnlock()"><i class="ti ti-info-circle"></i> Version 2.19 — December 2026 · View only; changes need the CEO</div>
+  <div class="drawer-item" style="cursor:pointer;color:var(--text2);font-size:12px" onclick="ceoUnlock()"><i class="ti ti-info-circle"></i> Version 3.0 — December 2026 · View only; changes need the CEO</div>
 </div>
 
 <!-- REPORT MODAL -->
@@ -1699,6 +1715,8 @@ async function deleteEntry(id){
 }
 
 // ── FILTER / SORT ──
+// [item code, barcode, shelf] of a row (v3.0, filled by inventory.js)
+function codeOf(id){ try{ return (CODES[id]||[]).filter(Boolean); }catch(_){ return []; } }
 function filtered(){
   const cat=document.getElementById('filterCategory').value,
         status=document.getElementById('filterStatus').value,
@@ -1713,7 +1731,7 @@ function filtered(){
       if(status==='out' && p+l>0) return false;
       if(status==='damage' && d<=0) return false;
     }
-    if(q && !`${e.product} ${e.category} ${e.keywords} ${e.hsn}`.toLowerCase().includes(q)) return false;
+    if(q && !`${e.product} ${e.category} ${e.keywords} ${e.hsn} ${codeOf(e.id).join(' ')}`.toLowerCase().includes(q)) return false;
     return true;
   });
   const snoN=e=>{ const n=parseInt(e.sno,10); return isNaN(n)?1e9:n; };
@@ -1816,7 +1834,8 @@ function render(){
     <tr class="${editingId===e.id?'row-editing':''}">
       <td style="color:var(--text3)">${esc(e.sno||(i+1))}</td>
       <td class="prod-cell">
-        <div class="prod-name">${thumb}<span title="${esc(e.product)}">${esc(e.product)}</span></div>
+        <div class="prod-name">${thumb}<button type="button" class="lnk" title="Open ${esc(e.product)}" onclick="openItem('${e.id}')">${esc(e.product)}</button></div>
+        ${codeOf(e.id).length?`<div class="prod-cat">${esc(codeOf(e.id).join(' · '))}</div>`:''}
         ${e.category?`<div class="prod-cat">${esc(e.category)}</div>`:''}
         ${links[String(e.id||'').trim()]?`<div class="prod-cat">Pack of ${links[String(e.id||'').trim()].pack}: follows the 1 Qty row, not in totals</div>`:''}
       </td>
@@ -1829,6 +1848,7 @@ function render(){
       <td class="num" style="font-size:12px">${amz?`<span class="price-amz">A ${money(amz)}</span>`:''}${amz&&flp?'<br>':''}${flp?`<span class="price-flp">F ${money(flp)}</span>`:''}${!amz&&!flp?'<span class="stk-zero">—</span>':''}</td>
       <td style="font-size:12px;color:var(--text2)">${updatedCell(e)}</td>
       <td class="ceo-only"><div class="action-cell">
+        ${links[String(e.id||'').trim()]?'':`<button class="action-btn edit" onclick="moveStock('${e.id}')" title="Receive, issue, damage, pack or correct"><i class="ti ti-arrows-exchange"></i></button>`}
         <button class="action-btn edit" onclick="startEdit('${e.id}')" title="Edit"><i class="ti ti-pencil"></i></button>
         <button class="action-btn del"  onclick="deleteEntry('${e.id}')" title="Delete"><i class="ti ti-trash"></i></button>
       </div></td>
@@ -1838,18 +1858,18 @@ function render(){
 
 // ── v2.16 ONE SCROLL: frozen column headings for the page-scrolled stock list ──
 function tblHeadSync(){
-  const sc=document.querySelector('.tbl-scroll'); if(!sc) return;
-  const tb=sc.querySelector('table'), tbar=document.querySelector('.topbar');
-  const topH=tbar?tbar.getBoundingClientRect().height:58;
+  const tbar=document.querySelector('.topbar'), topH=tbar?tbar.getBoundingClientRect().height:58;
   document.documentElement.style.setProperty('--top-h',topH+'px');
-  const fits=tb.offsetWidth<=sc.clientWidth+1;
-  sc.classList.toggle('fits',fits);
-  const ths=sc.querySelectorAll('thead th');
-  if(fits){ ths.forEach(t=>{ if(t.style.transform) t.style.transform=''; }); return; }
-  const r=tb.getBoundingClientRect(), headH=tb.tHead?tb.tHead.getBoundingClientRect().height:0;
-  const off=Math.max(0,Math.min(topH-r.top,r.height-headH));
-  const v=off>0?'translateY('+off+'px)':'';
-  ths.forEach(t=>{ t.style.transform=v; });
+  document.querySelectorAll('.view:not([hidden]) .tbl-scroll, .idlg .tbl-scroll').forEach(sc=>{
+    const tb=sc.querySelector('table'); if(!tb) return;
+    const fits=tb.offsetWidth<=sc.clientWidth+1, ths=sc.querySelectorAll('thead th');
+    sc.classList.toggle('fits',fits);
+    if(fits||sc.closest('.idlg')){ ths.forEach(t=>{ if(t.style.transform) t.style.transform=''; }); return; }
+    const r=tb.getBoundingClientRect(), headH=tb.tHead?tb.tHead.getBoundingClientRect().height:0;
+    const off=Math.max(0,Math.min(topH-r.top,r.height-headH));
+    const v=off>0?'translateY('+off+'px)':'';
+    ths.forEach(t=>{ t.style.transform=v; });
+  });
 }
 let _thRaf=0;
 function tblHeadSyncSoon(){ if(_thRaf) return; _thRaf=requestAnimationFrame(()=>{ _thRaf=0; tblHeadSync(); }); }
@@ -1906,7 +1926,7 @@ function exportCSV(){
   const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
   const a=document.createElement('a');
   a.href='data:text/csv;charset=utf-8,﻿'+encodeURIComponent(csv);
-  a.download='ibi_stock_availability.csv'; a.click();
+  a.download='ibi_stock_list.csv'; a.click();
 }
 
 // ── STOCK & INVENTORY ANALYSIS REPORT (v2.0) ──
@@ -2502,7 +2522,7 @@ function printReport(){
     ${d.quality.map(q=>`<tr><td>${esc(q.label)}</td><td class="r">${num(q.ok)}</td><td class="r">${num(q.missing)}</td><td class="r">${rPct(q.pct)}</td><td>${bar(q.pct, q.pct>=95?'#1a7d1a':(q.pct>=70?'#e0a000':'#b11'))}</td></tr>`).join('')}
     </tbody></table></div>
 
-    <div class="foot"><span>Generated ${esc(d.generatedAt)} · IBI Stock Availability</span><span>indiabusinessinternational@gmail.com</span></div>
+    <div class="foot"><span>Generated ${esc(d.generatedAt)} · IBI Inventory Management</span><span>indiabusinessinternational@gmail.com</span></div>
   </body></html>`;
   const win=window.open('','_blank');
   if(!win){ showToast('Allow pop-ups to print, or use Download CSV','error'); return; }
@@ -2620,6 +2640,9 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
+</script>
+<script src="inventory.js?v=3.0.0"></script>
+<script>
 // ── INIT ──
 buildProductList();
 refreshSetupBanner();

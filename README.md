@@ -1,4 +1,8 @@
-# IBI Stock Availability v2.19
+# IBI Inventory Management v3.0
+
+(Until v2.19 this app was called IBI Stock Availability. Same address, same Google Sheet, same backend URL.)
+
+v3.0 (21 Dec 2026): inventory management. New tabs beside the stock list: Overview, Reorder, Purchases, Stock count, Movements, Best before, Insights and Setup. Every stock change is kept in a movement ledger, including changes made by Order Processing, Returns Logger and the jewellery register. Item codes, barcode labels and camera scanning. Costs, purchases and sales are shown to the CEO only; the server refuses them without the CEO token or a machine key. The stock list tab and its columns are unchanged. The new data is in hidden tabs: _Items, _Moves, _Snap, _Suppliers, _PO, _Batches, _Counts, _Daily. Screens are in inventory.js and inventory.css.
 
 v2.19 (5 Dec 2026): The CEO PIN box is a plain text box drawn as dots, so Chrome never offers to save or autofill the PIN (in v2.18/v2.22 Chrome treated it as a login and filled "CEO PIN" into the search box).
 

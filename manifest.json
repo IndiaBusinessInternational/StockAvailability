@@ -1,7 +1,7 @@
 {
-  "name": "IBI Stock Availability",
-  "short_name": "IBI Stock",
-  "description": "Stock & inventory availability tracker for India Business International",
+  "name": "IBI Inventory Management",
+  "short_name": "IBI Inventory",
+  "description": "Inventory management for India Business International: stock, purchases, reorder planning and stock counts",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#000000",

@@ -1,6 +1,6 @@
-const CACHE = 'ibi-stock-v3.0.0';
+const CACHE = 'ibi-stock-v3.0.1';
 const ASSETS = ['./index.html', './manifest.json', './products.js', './ibi-share.js',
-                './inventory.css?v=3.0.0', './inventory.js?v=3.0.0'];
+                './inventory.css?v=3.0.1', './inventory.js?v=3.0.1'];
 
 self.addEventListener('install', e => {
   // {cache:'reload'} bypasses the HTTP cache — plain addAll() can precache a

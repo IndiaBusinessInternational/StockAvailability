@@ -1,6 +1,8 @@
-# IBI Inventory Management v3.0
+# IBI Inventory Management v3.0.1
 
 (Until v2.19 this app was called IBI Stock Availability. Same address, same Google Sheet, same backend URL.)
+
+v3.0.1 (21 Dec 2026): the item window, also after a barcode scan, shows the full product name instead of cutting it. Categories read in Title Case.
 
 v3.0 (21 Dec 2026): inventory management. New tabs beside the stock list: Overview, Reorder, Purchases, Stock count, Movements, Best before, Insights and Setup. Every stock change is kept in a movement ledger, including changes made by Order Processing, Returns Logger and the jewellery register. Item codes, barcode labels and camera scanning. Costs, purchases and sales are shown to the CEO only; the server refuses them without the CEO token or a machine key. The stock list tab and its columns are unchanged. The new data is in hidden tabs: _Items, _Moves, _Snap, _Suppliers, _PO, _Batches, _Counts, _Daily. Screens are in inventory.js and inventory.css.
 

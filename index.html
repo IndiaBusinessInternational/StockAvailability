@@ -491,7 +491,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
 }
 </style>
 <script src="ibi-share.js" defer data-slot=".topbar-right"></script>
-<link rel="stylesheet" href="inventory.css?v=3.0.0">
+<link rel="stylesheet" href="inventory.css?v=3.0.1">
 </head>
 <body>
 
@@ -510,7 +510,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
     <div class="topbar-left">
       <div class="ibi-logo"><svg class="mark"><use href="#ibiMark"/></svg></div>
       <div>
-        <div class="app-name"><span class="app-title-txt">IBI Inventory Management</span> <span class="ver-badge" id="verBadge" onclick="ceoUnlock()" title="">v3.0</span></div>
+        <div class="app-name"><span class="app-title-txt">IBI Inventory Management</span> <span class="ver-badge" id="verBadge" onclick="ceoUnlock()" title="">v3.0.1</span></div>
       </div>
     </div>
     <div class="topbar-right">
@@ -795,7 +795,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
 
   </section>
 
-  <div class="footer">IBI Inventory Management &mdash; <span id="verLine">App v3.0</span> &mdash; India Business International &mdash; indiabusinessinternational@gmail.com</div>
+  <div class="footer">IBI Inventory Management &mdash; <span id="verLine">App v3.0.1</span> &mdash; India Business International &mdash; indiabusinessinternational@gmail.com</div>
 </div>
 
 <!-- CEO PIN (v2.18) — opened by tapping the version number -->
@@ -833,7 +833,7 @@ button,.btn,select,input,[role="button"]{overflow-wrap:normal}
   <button class="drawer-item ceo-only" onclick="closeDrawer();openBackend()"><i class="ti ti-plug"></i> Backend Connection</button>
   <button class="drawer-item" id="drawerInstallBtn" style="display:none" onclick="triggerInstall();closeDrawer()"><i class="ti ti-device-mobile-down"></i> Install as App (PWA)</button>
   <div class="drawer-section-label">About</div>
-  <div class="drawer-item" style="cursor:pointer;color:var(--text2);font-size:12px" onclick="ceoUnlock()"><i class="ti ti-info-circle"></i> Version 3.0 — December 2026 · View only; changes need the CEO</div>
+  <div class="drawer-item" style="cursor:pointer;color:var(--text2);font-size:12px" onclick="ceoUnlock()"><i class="ti ti-info-circle"></i> Version 3.0.1 — December 2026 · View only; changes need the CEO</div>
 </div>
 
 <!-- REPORT MODAL -->
@@ -1497,8 +1497,12 @@ async function loadAll(){
   document.getElementById('loadingState').style.display = 'none';
 }
 
+/** v3.0.1: ALL-CAPITAL categories read in Title Case (the jewellery register writes capitals to the sheet). */
+function titleCat(c){ c=String(c||'').trim(); return c===c.toUpperCase() ? c.toLowerCase().replace(/(^|[\s&\/(-])([a-z])/g,(m,p,l)=>p+l.toUpperCase()) : c; }
+
 // ── CATEGORY LISTS (datalist + filters) ──
 function buildCategoryLists(){
+  items.forEach(e=>e.category=titleCat(e.category));
   const cats = [...new Set(items.map(e=>String(e.category||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   document.getElementById('catList').innerHTML = cats.map(c=>`<option value="${esc(c)}">`).join('');
   const opts = '<option value="all">All categories</option>' + cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
@@ -2641,7 +2645,7 @@ if('serviceWorker' in navigator){
 }
 
 </script>
-<script src="inventory.js?v=3.0.0"></script>
+<script src="inventory.js?v=3.0.1"></script>
 <script>
 // ── INIT ──
 buildProductList();

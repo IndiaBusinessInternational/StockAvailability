@@ -79,7 +79,8 @@ body.ceo .inv-tab .ti-lock{display:none}
 .idlg{display:flex;flex-direction:column;width:min(680px,100%);max-height:100%;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;overflow:hidden}
 .idlg.w{width:min(1080px,100%)}
 .idlg-h{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--black);color:#fff;border-bottom:2px solid var(--cyan);padding:8px 8px 8px 14px}
-.idlg-h b{flex:1;min-width:0;color:var(--cyan);font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v3.0.1: the whole product name shows; beside the arrows it gets its own lines under the buttons on a phone */
+.idlg-h b{flex:1;min-width:0;color:var(--cyan);font-size:16px;line-height:1.35;overflow-wrap:anywhere}
 .idlg-h button{background:none;border:none;color:#ddd;font-size:22px;min-width:44px;min-height:44px;cursor:pointer;border-radius:8px}
 .idlg-h button:hover{color:var(--cyan)}
 .idlg-h .pos{font-size:13px;color:#aaa;white-space:nowrap}
@@ -87,7 +88,7 @@ body.ceo .inv-tab .ti-lock{display:none}
 .idlg-f{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--border);background:var(--bg3)}
 .idlg-err{flex:1 1 100%;color:var(--danger-text);font-size:14px;font-weight:600;line-height:1.4}
 .idlg-err:empty{display:none}
-@media(max-width:640px){.idlg-ov{padding:0;align-items:stretch}.idlg,.idlg.w{width:100%;border:0;border-radius:0}.idlg-b{padding:12px 10px}.idlg-f .btn{flex:1 1 auto}.idlg-f .btn.pri{order:-1;flex:1 1 100%}}
+@media(max-width:640px){.idlg-h.nav{flex-wrap:wrap}.idlg-h.nav b{order:9;flex:1 1 100%;padding:0 6px 6px 0}.idlg-h.nav .pos{margin-right:auto}.idlg-ov{padding:0;align-items:stretch}.idlg,.idlg.w{width:100%;border:0;border-radius:0}.idlg-b{padding:12px 10px}.idlg-f .btn{flex:1 1 auto}.idlg-f .btn.pri{order:-1;flex:1 1 100%}}
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-bottom:12px}
 .fg .full{grid-column:1/-1}
 .fg label{display:block;font-size:14px;color:var(--text2);margin-bottom:5px}

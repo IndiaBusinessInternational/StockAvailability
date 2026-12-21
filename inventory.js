@@ -1,7 +1,7 @@
 /* IBI Inventory Management v3.0 — screens beside the stock list (21 Dec 2026).
    Uses the globals of index.html: items, packLinks, esc, num, gasPost, gasCall, requireCeo, ceoUnlocked, showToast, loadAll.
    Costs, purchases and sales come from getInv, which the backend answers only to the CEO. */
-const INV_VER = 'v3.0';
+const INV_VER = 'v3.0.1';
 let INV = null, INV_ERR = '', INV_BUSY = false, CODES = {}, MET = null, VIEW = 'stock';
 const $ = id => document.getElementById(id);
 const V = {
@@ -565,7 +565,7 @@ let POPSKIP = 0;
 function dlg(o) {
   const top = DL[DL.length - 1], same = top && o.nav && top.o.nav, el = same ? top.el : document.createElement('div');
   el.className = 'idlg-ov'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', o.title);
-  el.innerHTML = `<div class="idlg ${o.wide ? 'w' : ''}"><div class="idlg-h"><b title="${esc(o.title)}">${esc(o.title)}</b>${o.nav ? `<span class="pos">${o.nav.i + 1} / ${o.nav.n}</span><button aria-label="Previous" ${o.nav.i ? '' : 'disabled style="opacity:.3"'} data-n="-1"><i class="ti ti-chevron-left"></i></button><button aria-label="Next" ${o.nav.i < o.nav.n - 1 ? '' : 'disabled style="opacity:.3"'} data-n="1"><i class="ti ti-chevron-right"></i></button>` : ''}<button aria-label="Close" onclick="shut()"><i class="ti ti-x"></i></button></div><div class="idlg-b">${o.body}</div>${o.foot ? `<div class="idlg-f"><div class="idlg-err" role="alert"></div>${o.foot}</div>` : ''}</div>`;
+  el.innerHTML = `<div class="idlg ${o.wide ? 'w' : ''}"><div class="idlg-h ${o.nav ? 'nav' : ''}"><b title="${esc(o.title)}">${esc(o.title)}</b>${o.nav ? `<span class="pos">${o.nav.i + 1} / ${o.nav.n}</span><button aria-label="Previous" ${o.nav.i ? '' : 'disabled style="opacity:.3"'} data-n="-1"><i class="ti ti-chevron-left"></i></button><button aria-label="Next" ${o.nav.i < o.nav.n - 1 ? '' : 'disabled style="opacity:.3"'} data-n="1"><i class="ti ti-chevron-right"></i></button>` : ''}<button aria-label="Close" onclick="shut()"><i class="ti ti-x"></i></button></div><div class="idlg-b">${o.body}</div>${o.foot ? `<div class="idlg-f"><div class="idlg-err" role="alert"></div>${o.foot}</div>` : ''}</div>`;
   el.querySelectorAll('[data-n]').forEach(b => b.onclick = () => o.nav.go(o.nav.i + +b.dataset.n));
   el.onmousedown = ev => { if (ev.target === el) shut(); };
   if (same) { top.o = o; return; }
